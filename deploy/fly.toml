@@ -1,0 +1,20 @@
+# fly.toml configuration for Farm to Grocer
+
+app = "farm-to-grocer"
+primary_region = "bos"
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = true
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+[env]
+  APP_ENV = "production"
+  DATABASE_URL = "sqlite:////data/farm_to_grocer.db"
+
+[mounts]
+  source = "backend_data"
+  destination = "/data"

@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: farm-to-grocer-backend
+    env: python
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite:///./farm_to_grocer.db
+      - key: APP_ENV
+        value: production
+    disk:
+      name: backend-data
+      mountPath: /app/data
+      sizeGB: 1
+
+  - type: web
+    name: farm-to-grocer-frontend
+    env: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        fromService:
+          name: farm-to-grocer-backend
+          type: web
+          property: url
