@@ -2,6 +2,8 @@
 
 A B2B marketplace connecting local farmers directly with grocery stores, restaurants, and food businesses.
 
+> **Note**: This project follows the **Agentic AI Foundation Standard**. The `AGENTS.md` file contains the complete system specification and source code templates for seamless AI-assisted maintenance and regeneration.
+
 ## 🚀 Quick Start
 
 ### Prerequisites
